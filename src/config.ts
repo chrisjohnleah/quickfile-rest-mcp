@@ -32,14 +32,9 @@ export function loadConfig(
     "QUICKFILE_MAX_RESPONSE_BYTES",
   );
 
-  const rawToken =
-    environment["QUICKFILE_API_TOKEN"] ?? environment["QUICKFILE_TOKEN"];
-  const token = rawToken?.trim();
-  if (token !== undefined && (token.length < 10 || token.length > 2_000)) {
-    throw new Error(
-      "QUICKFILE_API_TOKEN has an unexpected length; check the configured personal bearer token",
-    );
-  }
+  const token = normalizeToken(
+    environment["QUICKFILE_API_TOKEN"] ?? environment["QUICKFILE_TOKEN"],
+  );
 
   return {
     baseUrl,
@@ -47,6 +42,31 @@ export function loadConfig(
     timeoutMs,
     ...(token === undefined ? {} : { token }),
   };
+}
+
+const TOKEN_PLACEHOLDERS = new Set([
+  "replace-with-your-personal-bearer-token",
+  "your_personal_bearer_token",
+  "your-personal-bearer-token",
+]);
+
+function normalizeToken(rawToken: string | undefined): string | undefined {
+  if (rawToken === undefined) {
+    return undefined;
+  }
+
+  const token = rawToken.trim();
+  if (token === "" || TOKEN_PLACEHOLDERS.has(token.toLowerCase())) {
+    return undefined;
+  }
+
+  if (token.length < 10 || token.length > 2_000) {
+    throw new Error(
+      "QUICKFILE_API_TOKEN has an unexpected length; check the configured personal bearer token",
+    );
+  }
+
+  return token;
 }
 
 function validateBaseUrl(baseUrl: URL, insecureOverride?: string): void {

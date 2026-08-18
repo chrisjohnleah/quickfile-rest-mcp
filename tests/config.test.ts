@@ -10,6 +10,22 @@ describe("loadConfig", () => {
     expect(config.token).toBeUndefined();
   });
 
+  it("treats blank and example-file placeholder tokens as unset", () => {
+    expect(loadConfig({ QUICKFILE_API_TOKEN: "" }).token).toBeUndefined();
+    expect(loadConfig({ QUICKFILE_API_TOKEN: "   " }).token).toBeUndefined();
+    expect(
+      loadConfig({
+        QUICKFILE_API_TOKEN: "replace-with-your-personal-bearer-token",
+      }).token,
+    ).toBeUndefined();
+  });
+
+  it("rejects a token that is present but implausibly short", () => {
+    expect(() => loadConfig({ QUICKFILE_API_TOKEN: "short" })).toThrow(
+      /unexpected length/,
+    );
+  });
+
   it("accepts a plausible bearer token and bounded settings", () => {
     const config = loadConfig({
       QUICKFILE_API_TOKEN: "  test-personal-bearer-token  ",

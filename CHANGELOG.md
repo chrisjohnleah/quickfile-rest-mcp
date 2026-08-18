@@ -5,6 +5,12 @@ this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Treat a blank or example-file `QUICKFILE_API_TOKEN` as unset so the server
+  still starts in catalogue-only mode.
+- Point `npm start` at `dist/index.js`, the file the build actually emits.
+
 ## [0.1.0] - 2026-07-25
 
 ### Added
