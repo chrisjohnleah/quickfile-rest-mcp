@@ -32,8 +32,9 @@ charts.
 - **Token-safe client:** the bearer token is environment-only, requests are
   restricted to the bundled QuickFile operation catalogue, origins are locked
   to QuickFile by default, and errors are redacted.
-- **MCP-native extras:** API/setup resources, a searchable API catalogue, live
-  connection checking, structured results, and a cautious month-end prompt.
+- **MCP-native extras:** API/setup/jobs resources, a searchable API catalogue,
+  live connection checking, structured results, and prompts for month-end,
+  who has not paid, untagged bank lines, and receipt upload.
 
 ## Quick start
 

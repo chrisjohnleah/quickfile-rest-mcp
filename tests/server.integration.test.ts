@@ -68,6 +68,7 @@ describe("MCP protocol integration", () => {
     const { resources } = await client.listResources();
     expect(resources.map(({ uri }) => uri)).toEqual([
       "quickfile://api/catalog",
+      "quickfile://help/jobs",
       "quickfile://help/setup",
     ]);
     const result = await client.readResource({
@@ -181,10 +182,15 @@ describe("MCP protocol integration", () => {
     });
   });
 
-  it("advertises the cautious month-end prompt", async () => {
+  it("advertises the accounting prompts", async () => {
     const client = await connectedClient();
     const { prompts } = await client.listPrompts();
-    expect(prompts).toHaveLength(1);
+    expect(prompts.map(({ name }) => name)).toEqual([
+      "quickfile_month_end_review",
+      "quickfile_who_owes",
+      "quickfile_bank_unmatched",
+      "quickfile_log_receipt",
+    ]);
     const prompt = await client.getPrompt({
       arguments: { date_to: "2026-07-31" },
       name: "quickfile_month_end_review",

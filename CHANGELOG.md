@@ -5,6 +5,11 @@ this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Plain-English jobs resource (`quickfile://help/jobs`).
+- Prompts for who has not paid, untagged bank lines, and logging a receipt.
+
 ### Fixed
 
 - Treat a blank or example-file `QUICKFILE_API_TOKEN` as unset so the server
